@@ -73,10 +73,13 @@ def collect(title,year,line):
         md=hashlib.md5(name.encode()).hexdigest()
         url='https://upload.wikimedia.org/wikipedia/commons/'+md[0]+'/'+md[:2]+'/'+name
         source='https://commons.wikimedia.org/wiki/File:'+name
-        with av.open(url, options={'user_agent':session.headers['User-Agent']}, timeout=30) as movie:
+        with session.get(url,headers={'Range':'bytes=0-199999999'},stream=True,timeout=60) as response:
+            response.raise_for_status()
+            raw=BytesIO(response.raw.read(200000000))
+        with av.open(raw,format='webm') as movie:
             video=movie.streams.video[0]
             video.thread_type='AUTO'
-            movie.seek(150000000)
+            movie.seek(0)
             for frame in movie.decode(video=0):
                 if frame.time is None or frame.time<150: continue
                 picture=frame.to_image()
