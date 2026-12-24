@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Sintel",
+    "year": 2010,
+    "day": "2026-12-23",
+    "quote": "You are closer than you know.",
+    "image": "sintel.webp",
+    "credit": "Colin Levy · Blender Foundation · CC BY 3.0 · WebP · https://creativecommons.org/licenses/by/3.0/"
+  },
+  {
+    "title": "Tears of Steel",
+    "year": 2012,
+    "day": "2026-12-22",
+    "quote": "The world's changed, Celia... maybe we can too.",
+    "image": "tears.webp",
+    "credit": "Ian Hubert · Blender Foundation · CC BY 3.0 · WebP · https://creativecommons.org/licenses/by/3.0/"
+  }
+]
