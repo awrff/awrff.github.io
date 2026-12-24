@@ -4,12 +4,28 @@
 *{box-sizing:border-box}html{overflow-x:clip;scrollbar-gutter:stable both-edges}body{margin:0;overflow-x:clip;display:flow-root;background:#101210;color:#f6f2e9;font:14px system-ui;--gold:#e3c795;--song:"Songti SC",STSong,SimSun,serif}#glow{position:fixed;inset:0;contain:paint;pointer-events:none;z-index:-1;filter:blur(86px) saturate(1.5);opacity:.24;background:center/cover}main{width:min(90%,1500px,146vh);margin:auto;text-align:center}
 header,nav,footer,.row,button{display:flex;align-items:center}header,footer,.row{justify-content:space-between}header{height:clamp(78px,11vh,114px);position:relative}b{font:26px var(--song);letter-spacing:4px}small,time{font:12px Georgia;letter-spacing:2.6px}small{margin-left:13px;color:var(--gold)}time{position:absolute;left:50%;transform:translateX(-50%);font-size:14px;white-space:nowrap}button{border:0;background:none;color:inherit;cursor:pointer;padding:10px;gap:8px;font:inherit;transition:color .25s,transform .3s}button:hover{color:var(--gold);text-shadow:0 0 14px #e3c79566}button:disabled{opacity:.25;cursor:default}svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.5;fill:none;stroke-linejoin:round;stroke-linecap:round}nav{gap:12px}.brand{display:flex;align-items:center}.brand svg{width:34px;height:34px;color:var(--gold);margin-right:13px}
 figure{margin:0;position:relative;cursor:zoom-in}#shot{display:block;width:100%;max-height:60svh;object-fit:contain;border-radius:5px}#expand{position:absolute;bottom:14px;right:15px;background:#10121070;border-radius:50%;backdrop-filter:blur(10px)}body.pure figure{position:fixed;inset:0;background:black;display:grid;place-items:center;z-index:5;cursor:zoom-out}body.pure #shot{height:100dvh;max-height:none}body.pure #expand{opacity:0}blockquote{font:italic clamp(30px,3.15vw,57px)/1.13 Frame,Georgia,var(--song);margin:clamp(22px,4vh,50px) auto 15px;max-width:94%;text-wrap:balance}blockquote.zh{font:clamp(20px,2vw,36px)/1.7 var(--song);letter-spacing:.08em}#film{margin:auto;font:16px var(--song);letter-spacing:2px;color:var(--gold);padding:6px}footer{border-top:1px solid #ffffff27;margin:clamp(22px,4vh,56px) auto 12px;padding-top:12px;color:#ddd9d0}#like[aria-pressed=true] svg{fill:var(--gold);color:var(--gold)}dialog{color:inherit;background:#1c201efc;border:1px solid #ffffff25;border-radius:12px;width:min(90%,500px);padding:24px;line-height:1.8}dialog::backdrop{background:#0009;backdrop-filter:blur(8px)}dialog[open]{animation:fade .35s}h2{margin:0;font:23px var(--song)}#list button{width:100%;border-top:1px solid #ffffff25;text-align:left;gap:16px}#list img{width:32%;border-radius:3px}a{display:inline-block;margin-top:8px;color:var(--gold)}#list{overflow-wrap:anywhere}@keyframes fade{from{opacity:0;translate:0 7px}}@media(max-width:760px){main{width:93%}header{height:122px;align-items:flex-start;padding-top:20px}time{bottom:20px}small{display:none}nav{gap:0}b{font-size:22px}blockquote{margin:46px auto 24px;font-size:34px}footer{margin-top:48px}#expand{bottom:5px;right:5px}#film{font-size:14px}#like{padding:7px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+dialog{max-height:86dvh;overscroll-behavior:contain}
+dialog .row{align-items:flex-start;gap:12px}
+#panelTitle{line-height:1.35;text-wrap:balance;margin-top:4px}
+#dismiss{flex:none;padding:8px}
+.detail-bar{display:flex;align-items:center;justify-content:space-between;margin:12px 0 20px;gap:10px}
+.detail-year{color:var(--gold);font:15px Georgia;letter-spacing:2px}
+.languages{display:flex;gap:2px;padding:3px;border-radius:24px;background:#0003;border:1px solid #ffffff20}
+#list .languages button{width:auto;border:0;border-radius:24px;min-height:34px;padding:5px 13px;font:14px system-ui;transition:color .2s,background .2s}
+#list .languages [aria-pressed=true]{background:var(--gold);color:#1c201e;text-shadow:none}
+.summary{font:17px/1.9 var(--song);margin:0 0 20px;text-wrap:pretty}
+.summary:lang(en){font:17px/1.65 Georgia,serif}
+.credit{border-top:1px solid #ffffff24;padding-top:15px;color:#c1c1ba;font-size:13px;margin:0}
+.sources{display:flex;gap:20px;flex-wrap:wrap}
+.sources a{text-underline-offset:4px}
+@media(max-width:400px){dialog{padding:18px}.summary{font-size:16px}}
 </style>
 <div id="glow"></div><main><header><a href="../" style="display:flex;color:inherit;text-decoration:none;margin:0" class="brand" aria-label="返回个人主页"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><path d="M16 2l8 14M28 9H12M28 23L20 9M16 30L8 16M4 23h16M4 9l8 14"/></svg><b>一帧</b><small>A FRAME A DAY</small></a><time id="date"></time><nav><button id="past" data-i="grid">往日</button><button id="saved" data-i="bookmark">收藏</button></nav></header>
 <figure><img id="shot" alt=""><button data-i="expand" id="expand" aria-label="切换纯净模式"></button></figure>
-<section aria-live="polite"><blockquote id="quote"></blockquote><button id="film" title="电影及素材出处"></button></section>
+<section aria-live="polite"><blockquote id="quote"></blockquote><button id="film" title="电影简介与出处" aria-haspopup="dialog"></button></section>
 <footer><button id="prev" data-i="prev">上一帧</button><nav><button id="like" data-i="heart" aria-label="收藏本片"></button><button id="info" data-i="info" aria-label="影片信息"></button></nav><button id="next">下一帧<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></footer></main>
-<dialog><div class="row"><h2></h2><button id="dismiss" data-i="close" aria-label="关闭"></button></div><div id="list"></div></dialog>
+<dialog aria-labelledby="panelTitle"><div class="row"><h2 id="panelTitle"></h2><button id="dismiss" data-i="close" aria-label="关闭"></button></div><div id="list"></div></dialog>
 <script>
 const $=s=>document.querySelector(s),get=s=>document.getElementById(s),icons={grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',bookmark:'M6 3h12v18l-6-4-6 4z',heart:'M12 21 3 12C-2 4 8 0 12 7 16 0 26 4 21 12Z',expand:'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',prev:'M15 5l-7 7 7 7',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.5',close:'M5 5l14 14M19 5 5 19'}
 document.querySelectorAll('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24"><path d="'+icons[b.dataset.i]+'"/></svg>'))
@@ -18,8 +34,65 @@ let rows=[],i=0,f
 function show(n){if(!rows[n])return;i=n;f=rows[i];dlg.close();img.alt=f.title;img.src=f.image;get('glow').style.backgroundImage='url('+f.image+')';get('date').textContent=f.day.replaceAll('-','  /  ');get('quote').textContent='“'+f.quote+'”';get('quote').className=/[一-龥]/.test(f.quote)?'zh':'';get('film').textContent=f.title+'   ·   '+f.year;get('prev').disabled=i===rows.length-1;get('next').disabled=!i;mark();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)[img,$('section'),get('glow')].forEach((el,j)=>el.animate([{opacity:0,transform:j===1?'translateY(9px)':'none'},{}],{duration:780,delay:j===1?130:0,fill:'backwards'}))}
 function mark(){get('like').setAttribute('aria-pressed',fav.has(f.image));get('like').title=fav.has(f.image)?'取消收藏':'收藏本片'}
 get('like').onclick=()=>{fav.has(f.image)?fav.delete(f.image):fav.add(f.image);localStorage.aFrameSaved=JSON.stringify([...fav]);mark()}
-function panel(mode){$('h2').textContent=mode;let l=get('list');l.replaceChildren();if(mode===f.title){let p=document.createElement('p');p.textContent=f.credit.split(" · TIFF")[0].replace(/4K UHD /gi,"");l.append(p);const refs=[[f.source,'画面来源'],[f.dialogue,'台词来源']]
-for(let [url,name] of refs){if(!url||!/^https:\/\//i.test(url)||/\.(?:tiff?|srt|ass|vtt|zip|png|webp|jpe?g|mp4|mkv|webm|mov|avif|gif|bmp)(?:[?#]|$)|[/?&]download(?:[/?=&]|$)/i.test(url))continue;let a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=name;l.append(a,'　')}}else{rows.forEach((r,k)=>{if(mode==='我的收藏'&&!fav.has(r.image))return;let b=document.createElement('button'),im=new Image();im.src=r.image;b.append(im,r.day+'　'+r.title);b.onclick=()=>show(k);l.append(b)});if(!l.childElementCount)l.textContent='点击画面下方的爱心，收藏喜欢的电影。'}dlg.showModal()}
+let language=localStorage.aFrameLanguage==='en'?'en':'zh'
+function filmDetails(film,container){
+  const bar=document.createElement('div'), year=document.createElement('span')
+  bar.className='detail-bar'
+  year.className='detail-year'
+  year.textContent=film.year
+  const group=document.createElement('div')
+  group.className='languages'
+  group.setAttribute('role','group')
+  group.setAttribute('aria-label','简介语言 / Synopsis language')
+  bar.append(year,group)
+  const summary=document.createElement('p'),credit=document.createElement('p'),links=document.createElement('div')
+  summary.className='summary'
+  summary.setAttribute('aria-live','polite')
+  credit.className='credit'
+  credit.textContent=film.credit
+  links.className='sources'
+  container.append(bar,summary,credit,links)
+  for (const [lang,label] of [['zh','中文'],['en','English']]){
+    const b=document.createElement('button')
+    b.textContent=label
+    b.lang=lang
+    b.onclick=()=>{
+      if(language===lang)return
+      language=lang
+      localStorage.aFrameLanguage=lang
+      render()
+      if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
+        summary.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240})
+    }
+    group.append(b)
+  }
+  function render(){
+    const info=film.synopsis?.[language],en=language==='en'
+    get('panelTitle').textContent=info?.title||film.title
+    get('panelTitle').lang=summary.lang=links.lang=language
+    get('dismiss').setAttribute('aria-label',en?'Close':'关闭')
+    summary.textContent=info?.summary||(en?'Synopsis unavailable.':'暂无简介。')
+    for(const b of group.children)b.setAttribute('aria-pressed',String(b.lang===language))
+    links.replaceChildren()
+    for(const [url,label] of [[film.source,en?'Film frame':'画面来源'],[film.dialogue,en?'Dialogue':'台词来源']]){
+      if(!url||!url.startsWith('https://')||/\.(?:tiff?|srt|ass|vtt|zip|png|webp|jpe?g|mp4|mkv|webm|mov|avif|gif|bmp)(?:[?#]|$)|[/?&]download(?:[/?=&]|$)/i.test(url.split('/wiki/File:')[0]))continue
+      const a=document.createElement('a')
+      a.href=url
+      a.target='_blank'
+      a.rel='noopener'
+      a.textContent=label
+      links.append(a)
+    }
+  }
+  render()
+}
+function panel(mode){
+  get('panelTitle').lang='zh'
+  get('panelTitle').textContent=mode
+  get('dismiss').setAttribute('aria-label','关闭')
+  const l=get('list')
+  l.replaceChildren()
+  if(mode===f.title){filmDetails(f,l)}else{rows.forEach((r,k)=>{if(mode==='我的收藏'&&!fav.has(r.image))return;let b=document.createElement('button'),im=new Image();im.src=r.image;b.append(im,r.day+'　'+r.title);b.onclick=()=>show(k);l.append(b)});if(!l.childElementCount)l.textContent='点击画面下方的爱心，收藏喜欢的电影。'}dlg.showModal()}
 get('dismiss').onclick=()=>dlg.close();get('film').onclick=get('info').onclick=()=>panel(f.title);get('past').onclick=()=>panel('往日电影');get('saved').onclick=()=>panel('我的收藏');get('prev').onclick=()=>show(i+1);get('next').onclick=()=>show(i-1);$('figure').onclick=()=>document.body.classList.toggle('pure')
 onkeydown=e=>{if(dlg.open)return;if(e.key==='Escape')document.body.classList.remove('pure');if(e.key==='ArrowLeft')show(i+1);if(e.key==='ArrowRight')show(i-1)}
 async function refresh(){let a=await(await fetch('feed.json',{cache:'no-store'})).json();if(JSON.stringify(a)!==JSON.stringify(rows)){let n=f&&a[0].day===rows[0].day?a.findIndex(r=>r.day===f.day):0;rows=a;show(Math.max(0,n))}}refresh();setInterval(refresh,300000)

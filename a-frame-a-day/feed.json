@@ -7,7 +7,17 @@
     "credit": "Wikimedia Commons · Public domain (US) · WebP",
     "source": "https://commons.wikimedia.org/wiki/File:Zombies_NightoftheLivingDead.jpg",
     "dialogue": "https://www.rev.com/transcripts/night-of-the-living-dead-1968",
-    "day": "2026-12-24"
+    "day": "2026-12-24",
+    "synopsis": {
+      "zh": {
+        "title": "活死人之夜",
+        "summary": "芭芭拉在墓地遇袭，逃进一座偏僻的农舍。夜幕降临，屋外的活死人越聚越多，屋里的人却连该守在楼上还是躲进地窖都无法达成一致。"
+      },
+      "en": {
+        "title": "Night of the Living Dead",
+        "summary": "After an attack in a cemetery, Barbra takes shelter in an isolated farmhouse. As the living dead gather outside, the strangers inside cannot agree on where to make their stand."
+      }
+    }
   },
   {
     "title": "Neighbors",
@@ -17,7 +27,17 @@
     "image": "neighbors.webp",
     "credit": "Buster Keaton & Edward F. Cline · Wikimedia Commons · Public domain (US) · WebP",
     "source": "https://commons.wikimedia.org/wiki/File:Neighbors_(1920)_by_Buster_Keaton_and_Edward_F._Cline.webm#t=60",
-    "dialogue": "https://commons.wikimedia.org/wiki/File:Neighbors_(1920)_by_Buster_Keaton_and_Edward_F._Cline.webm#t=54"
+    "dialogue": "https://commons.wikimedia.org/wiki/File:Neighbors_(1920)_by_Buster_Keaton_and_Edward_F._Cline.webm#t=54",
+    "synopsis": {
+      "zh": {
+        "title": "邻居",
+        "summary": "一堵木栅栏隔开了两个互看不顺眼的家庭，却挡不住一对年轻人传纸条。情书落到父母手里后，基顿只好拿出一身杂技本领去见心上人。"
+      },
+      "en": {
+        "title": "Neighbors",
+        "summary": "A young couple trade love notes through a hole in the fence between their feuding families. When a note falls into the wrong hands, Buster has to turn acrobat to reach the girl next door."
+      }
+    }
   },
   {
     "title": "The Cabinet of Dr. Caligari",
@@ -27,6 +47,16 @@
     "image": "4f75a1c8348092.webp",
     "credit": "Robert Wiene · Wikimedia Commons · Public domain · English intertitle translation",
     "source": "https://commons.wikimedia.org/wiki/File:Das_Cabinet_des_Dr._Caligari.webm#t=150",
-    "dialogue": "https://www.gradesaver.com/the-cabinet-of-dr-caligari/study-guide/quotes"
+    "dialogue": "https://www.gradesaver.com/the-cabinet-of-dr-caligari/study-guide/quotes",
+    "synopsis": {
+      "zh": {
+        "title": "卡里加里博士的小屋",
+        "summary": "集市上，卡里加里博士唤醒沉睡多年的切萨雷，声称他能预知未来。一个年轻人问自己还能活多久，得到的答案让这座小镇从此不得安宁。"
+      },
+      "en": {
+        "title": "The Cabinet of Dr. Caligari",
+        "summary": "At a village fair, Dr. Caligari wakes Cesare from a years-long sleep and invites the crowd to ask him about the future. One young man wants to know how long he has left to live."
+      }
+    }
   }
 ]

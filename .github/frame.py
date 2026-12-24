@@ -39,6 +39,22 @@ catalog = [
 ]
 def save(file, obj):
     file.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n')
+
+synopses = json.loads(Path(__file__).with_name('synopses.json').read_text(encoding='utf-8'))
+
+def add_synopsis(entry):
+    key = f"{entry['year']} {entry['title']}"
+    info = synopses.get(key, entry.get('synopsis', {}))
+    if not all(info.get(lang, {}).get(field, '').strip()
+               for lang in ('zh', 'en') for field in ('title', 'summary')):
+        print(f'::warning::Missing bilingual synopsis for {key}')
+        return False
+    entry['synopsis'] = info
+    return True
+
+for row in history:
+    add_synopsis(row)
+save(feed, history)
 def download(url):
     if not url.startswith('https://upload.wikimedia.org/'): raise ValueError('Unexpected host')
     with session.get(url,timeout=18,stream=True,allow_redirects=False) as r:
@@ -67,8 +83,11 @@ def candidates(title,year):
         if re.search('trailer|poster|promotion|colorized|upscaled|title card|subtitled|logo',desc): continue
         yield info['url'],page['title'][5:]
 def collect(title,year,line):
+    details = dict(title=title, year=year)
+    if not add_synopsis(details):
+        return
     slug=hashlib.sha256((title+str(year)).encode()).hexdigest()[:14]
-    if year==1920:
+    if title=='The Cabinet of Dr. Caligari' and year==1920:
         name='Das_Cabinet_des_Dr._Caligari.webm'
         md=hashlib.md5(name.encode()).hexdigest()
         url='https://upload.wikimedia.org/wikipedia/commons/'+md[0]+'/'+md[:2]+'/'+name
@@ -85,7 +104,7 @@ def collect(title,year,line):
                 picture=frame.to_image()
                 if picture.size!=(2880,2160): raise ValueError(picture.size)
                 picture.save(reserve/(slug+'.webp'),quality=94)
-                save(reserve/(slug+'.json'),dict(title=title,year=year,quote=line,image=slug+'.webp',
+                save(reserve/(slug+'.json'),dict(**details,quote=line,image=slug+'.webp',
                     credit='Robert Wiene · Wikimedia Commons · Public domain · English intertitle translation',
                     source=source+'#t=150',dialogue=source))
                 print('Collected',title,picture.size)
@@ -102,7 +121,7 @@ def collect(title,year,line):
                 norm=lambda t: re.sub(r'[^\w]','',re.sub('<[^>]*>','',t)).lower()
                 if norm(line) not in norm(res.text): continue
             image.save(reserve/(slug+'.webp'),quality=93)
-            save(reserve/(slug+'.json'),dict(title=title,year=year,quote=line,image=slug+'.webp',
+            save(reserve/(slug+'.json'),dict(**details,quote=line,image=slug+'.webp',
                 credit='Wikimedia Commons · Public domain (US) · WebP',
                 source='https://commons.wikimedia.org/wiki/File:'+quote(name.replace(' ','_')),dialogue=dialogue))
             print('Collected',title,image.size)
@@ -121,6 +140,7 @@ for title,year,line in catalog:
 if history[0]['day']<day:
     for p in sorted(pending(),key=lambda x:x in old):
         entry=json.loads(p.read_text())
+        if not add_synopsis(entry): continue
         if any(row['title']==entry['title'] for row in history): continue
         (reserve/entry['image']).rename(root/entry['image'])
         p.unlink()
