@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import quote
 from io import BytesIO
 import hashlib, json, re, requests
+import av
 from PIL import Image
 
 root = Path('a-frame-a-day')
@@ -67,6 +68,25 @@ def candidates(title,year):
         yield info['url'],page['title'][5:]
 def collect(title,year,line):
     slug=hashlib.sha256((title+str(year)).encode()).hexdigest()[:14]
+    if year==1920:
+        name='Das_Cabinet_des_Dr._Caligari.webm'
+        md=hashlib.md5(name.encode()).hexdigest()
+        url='https://upload.wikimedia.org/wikipedia/commons/'+md[0]+'/'+md[:2]+'/'+name
+        source='https://commons.wikimedia.org/wiki/File:'+name
+        with av.open(url, options={'user_agent':session.headers['User-Agent']}, timeout=30) as movie:
+            video=movie.streams.video[0]
+            video.thread_type='AUTO'
+            movie.seek(150000000)
+            for frame in movie.decode(video=0):
+                if frame.time is None or frame.time<150: continue
+                picture=frame.to_image()
+                if picture.size!=(2880,2160): raise ValueError(picture.size)
+                picture.save(reserve/(slug+'.webp'),quality=94)
+                save(reserve/(slug+'.json'),dict(title=title,year=year,quote=line,image=slug+'.webp',
+                    credit='Robert Wiene · Wikimedia Commons · Public domain · English intertitle translation',
+                    source=source+'#t=150',dialogue=source))
+                print('Collected',title,picture.size)
+                return
     wiki={2014:'Interstellar_(film)',1993:'霸王別姬_(電影)'}.get(year,title.replace(' ','_'))
     dialogue=('https://zh.wikiquote.org/zh-cn/' if year==1993 else 'https://en.wikiquote.org/wiki/')+quote(wiki)
     if year==1968: dialogue='https://www.rev.com/transcripts/night-of-the-living-dead-1968'

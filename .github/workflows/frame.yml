@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
-      - run: python -m pip install pillow requests
+      - uses: actions/checkout@v6
+      - run: python -m pip install pillow requests av
       - run: python .github/frame.py
       - name: Save collection and publish
         env:
@@ -27,6 +27,6 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh the daily cinema frame'
             git push
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
           fi
-          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
 
