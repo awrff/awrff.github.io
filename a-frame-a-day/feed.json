@@ -10,19 +10,23 @@
     "day": "2026-12-24"
   },
   {
-    "title": "Sintel",
-    "year": 2010,
+    "title": "Neighbors",
+    "year": 1920,
     "day": "2026-12-23",
-    "quote": "You are closer than you know.",
-    "image": "sintel.webp",
-    "credit": "Colin Levy · Blender Foundation · CC BY 3.0 · WebP · https://creativecommons.org/licenses/by/3.0/"
+    "quote": "I love you 2",
+    "image": "neighbors.webp",
+    "credit": "Buster Keaton & Edward F. Cline · Wikimedia Commons · Public domain (US) · WebP",
+    "source": "https://commons.wikimedia.org/wiki/File:Neighbors_(1920)_by_Buster_Keaton_and_Edward_F._Cline.webm#t=60",
+    "dialogue": "https://commons.wikimedia.org/wiki/File:Neighbors_(1920)_by_Buster_Keaton_and_Edward_F._Cline.webm#t=54"
   },
   {
-    "title": "Tears of Steel",
-    "year": 2012,
+    "title": "The Cabinet of Dr. Caligari",
+    "year": 1920,
     "day": "2026-12-22",
-    "quote": "The world's changed, Celia... maybe we can too.",
-    "image": "tears.webp",
-    "credit": "Ian Hubert · Blender Foundation · CC BY 3.0 · WebP · https://creativecommons.org/licenses/by/3.0/"
+    "quote": "There are spirits... They are all around us...",
+    "image": "4f75a1c8348092.webp",
+    "credit": "Robert Wiene · Wikimedia Commons · Public domain · English intertitle translation",
+    "source": "https://commons.wikimedia.org/wiki/File:Das_Cabinet_des_Dr._Caligari.webm#t=150",
+    "dialogue": "https://www.gradesaver.com/the-cabinet-of-dr-caligari/study-guide/quotes"
   }
 ]
